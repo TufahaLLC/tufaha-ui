@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "custom-rn",
+  "homepage": "https://rn-registry.your-domain.workers.dev",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A React Native button component with multiple variants",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/native-components/registry/default/button/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": ["button", "form"]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A React Native input field component",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/native-components/registry/default/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": ["input", "form"]
+    }
+  ],
+  "aliases": {
+    "@": "./src",
+    "@/components": "./src/components"
+  }
+}

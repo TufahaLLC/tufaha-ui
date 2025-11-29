@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add global shadcn overrides or tokens here if needed */
+
+:root {
+  /* Base surface & text */
+  --background: 140 30% 97%; /* very light greenish backdrop */
+  --foreground: 140 25% 15%; /* deep muted green for body text */
+
+  /* Primary brand green */
+  --primary: 140 45% 40%; /* calm, medium green */
+  --primary-foreground: 140 30% 98%; /* near-white on green */
+
+  /* Subtle secondary tint */
+  --secondary: 140 25% 90%;
+  --secondary-foreground: 140 30% 20%;
+
+  /* Destructive (soft red) */
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Muted content (borders, subtle text) */
+  --muted: 140 15% 90%;
+  --muted-foreground: 140 5% 35%;
+
+  /* Accent (for hovers, highlights) */
+  --accent: 140 35% 85%;
+  --accent-foreground: 140 30% 20%;
+
+  /* Generic UI tokens */
+  --border: 140 15% 80%;
+  --input: 140 15% 80%;
+  --ring: 140 45% 40%;
+
+  /* Radius token used by Tailwind config */
+  --radius: 0.5rem;
+}

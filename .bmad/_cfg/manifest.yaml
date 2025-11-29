@@ -1,0 +1,12 @@
+installation:
+  version: 6.0.0-alpha.12
+  installDate: '2025-11-21T03:33:06.071Z'
+  lastUpdated: '2025-11-21T03:33:06.071Z'
+modules:
+  - core
+  - bmb
+  - bmm
+ides:
+  - windsurf
+  - gemini
+  - antigravity

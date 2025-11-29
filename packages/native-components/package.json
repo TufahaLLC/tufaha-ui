@@ -1,0 +1,27 @@
+{
+  "name": "@registry/native-components",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.22.0",
+  "dependencies": {
+    "@registry/shared": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-native": "^0.73.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.76.0"
+  }
+}

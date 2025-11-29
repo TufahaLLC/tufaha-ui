@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "A React Native button component with multiple variants",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/native-components/registry/default/button/button.tsx",
+      "content": "import { theme } from \"@registry/shared/theme\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { type ElementRef, forwardRef, type ReactNode } from \"react\";\nimport { Pressable, type PressableProps, Text, type TextStyle, type ViewStyle } from \"react-native\";\n\nconst buttonVariants = cva(\"\", {\n  variants: {\n    variant: {\n      default: \"bg-primary\",\n      destructive: \"bg-destructive\",\n      outline: \"border-2 border-primary bg-transparent\",\n      secondary: \"bg-secondary\",\n      ghost: \"bg-transparent\",\n    },\n    size: {\n      default: \"\",\n      sm: \"\",\n      lg: \"\",\n      icon: \"\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n    size: \"default\",\n  },\n});\n\ninterface ButtonProps extends PressableProps, VariantProps<typeof buttonVariants> {\n  children: ReactNode;\n}\n\nconst Button = forwardRef<ElementRef<typeof Pressable>, ButtonProps>(\n  ({ variant, size, children, style, ...props }, ref) => {\n    const baseStyle: ViewStyle = {\n      paddingHorizontal: theme.spacing.md,\n      paddingVertical: theme.spacing.sm,\n      borderRadius: 8,\n      alignItems: \"center\",\n      justifyContent: \"center\",\n    };\n\n    const variantStyles: Record<string, ViewStyle> = {\n      default: { backgroundColor: theme.colors.primary[500] },\n      outline: {\n        borderWidth: 2,\n        borderColor: theme.colors.primary[500],\n        backgroundColor: \"transparent\",\n      },\n      ghost: { backgroundColor: \"transparent\" },\n    };\n\n    const textStyle: TextStyle = {\n      color: variant === \"outline\" || variant === \"ghost\" ? theme.colors.primary[500] : \"#fff\",\n      fontSize: 16,\n      fontWeight: \"600\",\n    };\n\n    return (\n      <Pressable\n        ref={ref}\n        style={(state) => {\n          const computedStyle = typeof style === \"function\" ? style(state) : style;\n          return [baseStyle, variantStyles[variant || \"default\"], computedStyle];\n        }}\n        {...props}\n      >\n        <Text style={textStyle}>{children}</Text>\n      </Pressable>\n    );\n  }\n);\n\nButton.displayName = \"Button\";\n\nexport { Button, buttonVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "button",
+    "form"
+  ]
+}

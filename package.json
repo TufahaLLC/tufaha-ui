@@ -1,0 +1,27 @@
+{
+  "name": "component-registry-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.22.0",
+  "scripts": {
+    "build": "turbo build registry:build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "registry:build": "turbo registry:build:web registry:build:native",
+    "registry:build:web": "shadcn build ./registry.json --output ./public/r",
+    "registry:build:native": "shadcn build ./rn-registry.json --output ./public/rn",
+    "deploy": "turbo deploy",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.6",
+    "husky": "^9.1.7",
+    "shadcn": "latest",
+    "turbo": "latest",
+    "typescript": "^5.3.3",
+    "ultracite": "6.3.4"
+  }
+}
