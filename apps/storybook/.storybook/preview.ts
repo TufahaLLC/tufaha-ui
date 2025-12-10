@@ -1,9 +1,8 @@
 import type { Preview } from "@storybook/react";
-import "../../../packages/web-components/src/styles/tailwind.css";
+import "../styles/globals.css";
 
 const preview: Preview = {
   parameters: {
-    actions: { argTypesRegex: "^on[A-Z].*" },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -11,18 +10,15 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      options: {
-        light: { name: "light", value: "#ffffff" },
-        dark: { name: "dark", value: "#333333" },
-      },
+      default: "light",
+      values: [
+        { name: "light", value: "#ffffff" },
+        { name: "dark", value: "#0a0a0a" },
+      ],
     },
+    layout: "centered",
   },
-
-  initialGlobals: {
-    backgrounds: {
-      value: "light",
-    },
-  },
+  tags: ["autodocs"],
 };
 
 export default preview;

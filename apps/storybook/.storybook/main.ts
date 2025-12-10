@@ -8,8 +8,9 @@ function getAbsolutePath(value: string): string {
 
 const config: StorybookConfig = {
   stories: [
-    "../../../packages/web-components/registry/**/*.stories.@(js|jsx|ts|tsx)",
-    "../../../packages/native-components/registry/**/*.stories.@(js|jsx|ts|tsx)",
+    "../../../packages/ui-web/src/components/**/*.stories.@(js|jsx|ts|tsx)",
+    // Native components disabled until @rn-primitives/slot JSX issue is resolved
+    // "../../../packages/ui-native/src/components/**/*.stories.@(js|jsx|ts|tsx)",
   ],
   addons: [
     getAbsolutePath("@storybook/addon-links"),
@@ -48,10 +49,16 @@ const config: StorybookConfig = {
         "react-native-web";
     }
 
-    // Ensure react-native-web is pre-bundled
+    // Pre-bundle React Native packages to transform JSX
     viteConfig.optimizeDeps ??= {};
     viteConfig.optimizeDeps.include ??= [];
-    viteConfig.optimizeDeps.include.push("react-native-web");
+    viteConfig.optimizeDeps.include.push(
+      "react-native-web",
+    );
+    
+    // Force esbuild to transform JSX
+    viteConfig.optimizeDeps.esbuildOptions ??= {};
+    viteConfig.optimizeDeps.esbuildOptions.jsx = "automatic";
 
     return viteConfig;
   },

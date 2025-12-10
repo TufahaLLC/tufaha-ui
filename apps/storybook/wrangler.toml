@@ -1,0 +1,29 @@
+name = "tufaha-storybook"
+compatibility_date = "2024-12-01"
+
+# Storybook is a fully static site, so we use Cloudflare Pages-style static assets
+# The worker will serve the storybook-static directory
+
+[assets]
+directory = "./storybook-static"
+
+# Production environment
+[env.production]
+name = "tufaha-storybook"
+routes = [
+  { pattern = "storybook.tufaha.org", zone_name = "tufaha.org", custom_domain = true }
+]
+
+# Staging environment for testing
+[env.staging]
+name = "tufaha-storybook-staging"
+routes = [
+  { pattern = "storybook-staging.tufaha.org", zone_name = "tufaha.org", custom_domain = true }
+]
+
+# Test environment for testing
+[env.test]
+name = "tufaha-storybook-test"
+routes = [
+  { pattern = "storybook-test.tufaha.org", zone_name = "tufaha.org", custom_domain = true }
+]
