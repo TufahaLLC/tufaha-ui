@@ -1,0 +1,44 @@
+name = "ui-registry-worker"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+workers_dev = false
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1
+
+# Assets configuration for serving static files
+[assets]
+directory = "./public"
+
+# Test environment - for development and testing
+[env.test]
+name = "ui-registry-worker-test"
+routes = [
+  { pattern = "ui-test.tufaha.org", zone_name = "tufaha.org", custom_domain = true }
+]
+
+# Staging environment - pre-production testing
+[env.staging]
+name = "ui-registry-worker-staging"
+routes = [
+  { pattern = "ui-staging.tufaha.org", zone_name = "tufaha.org", custom_domain = true }
+]
+
+# Production environment
+[env.production]
+name = "ui-registry-worker-prod"
+routes = [
+  { pattern = "ui.tufaha.org", zone_name = "tufaha.org", custom_domain = true }
+]

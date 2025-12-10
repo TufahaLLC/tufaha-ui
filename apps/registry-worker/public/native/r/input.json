@@ -1,0 +1,16 @@
+{
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "A React Native input component",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input.tsx",
+      "content": "/**\n * Input Component (Native)\n *\n * A React Native TextInput component with consistent styling using NativeWind.\n */\n\nimport * as React from 'react';\nimport { TextInput, type TextInputProps } from 'react-native';\nimport { cn } from '@tufaha/utils';\n\ntype InputProps = TextInputProps & {\n  className?: string;\n};\n\nconst Input = React.forwardRef<TextInput, InputProps>(\n  ({ className, placeholderTextColor, ...props }, ref) => {\n    return (\n      <TextInput\n        ref={ref}\n        className={cn(\n          'h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground disabled:opacity-50',\n          className\n        )}\n        placeholderTextColor={placeholderTextColor ?? 'hsl(0 0% 45.1%)'}\n        {...props}\n      />\n    );\n  }\n);\nInput.displayName = 'Input';\n\nexport { Input };\nexport type { InputProps };\n"
+    }
+  ]
+}

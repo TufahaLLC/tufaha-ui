@@ -1,0 +1,18 @@
+{
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "A React Native card component",
+  "dependencies": [],
+  "registryDependencies": [
+    "text"
+  ],
+  "files": [
+    {
+      "path": "components/ui/card.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/card.tsx",
+      "content": "/**\n * Card Component (Native)\n *\n * A React Native card component for content containers using NativeWind.\n */\n\nimport * as React from 'react';\nimport { View, type ViewProps } from 'react-native';\nimport { cn } from '@tufaha/utils';\nimport { Text, TextClassContext } from '../text/text';\n\ntype CardProps = ViewProps & {\n  className?: string;\n};\n\nconst Card = React.forwardRef<View, CardProps>(({ className, ...props }, ref) => (\n  <TextClassContext.Provider value=\"text-card-foreground\">\n    <View\n      ref={ref}\n      className={cn(\n        'bg-card border-border flex flex-col gap-6 rounded-xl border py-6 shadow-sm shadow-black/5',\n        className\n      )}\n      {...props}\n    />\n  </TextClassContext.Provider>\n));\nCard.displayName = 'Card';\n\nconst CardHeader = React.forwardRef<View, CardProps>(\n  ({ className, ...props }, ref) => (\n    <View\n      ref={ref}\n      className={cn('flex flex-col gap-1.5 px-6', className)}\n      {...props}\n    />\n  )\n);\nCardHeader.displayName = 'CardHeader';\n\ntype CardTitleProps = React.ComponentProps<typeof Text> & {\n  className?: string;\n};\n\nconst CardTitle = React.forwardRef<React.ElementRef<typeof Text>, CardTitleProps>(\n  ({ className, ...props }, ref) => (\n    <Text\n      ref={ref}\n      role=\"heading\"\n      aria-level={3}\n      className={cn('font-semibold leading-none', className)}\n      {...props}\n    />\n  )\n);\nCardTitle.displayName = 'CardTitle';\n\nconst CardDescription = React.forwardRef<\n  React.ElementRef<typeof Text>,\n  CardTitleProps\n>(({ className, ...props }, ref) => (\n  <Text\n    ref={ref}\n    className={cn('text-muted-foreground text-sm', className)}\n    {...props}\n  />\n));\nCardDescription.displayName = 'CardDescription';\n\nconst CardContent = React.forwardRef<View, CardProps>(\n  ({ className, ...props }, ref) => (\n    <View ref={ref} className={cn('px-6', className)} {...props} />\n  )\n);\nCardContent.displayName = 'CardContent';\n\nconst CardFooter = React.forwardRef<View, CardProps>(\n  ({ className, ...props }, ref) => (\n    <View\n      ref={ref}\n      className={cn('flex flex-row items-center px-6', className)}\n      {...props}\n    />\n  )\n);\nCardFooter.displayName = 'CardFooter';\n\nexport {\n  Card,\n  CardHeader,\n  CardFooter,\n  CardTitle,\n  CardDescription,\n  CardContent,\n};\nexport type { CardProps, CardTitleProps };\n"
+    }
+  ]
+}

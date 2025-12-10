@@ -1,0 +1,20 @@
+{
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "A React Native button component",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "text"
+  ],
+  "files": [
+    {
+      "path": "components/ui/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button.tsx",
+      "content": "/**\n * Button Component (Native)\n *\n * A React Native button component using Pressable and NativeWind.\n */\n\nimport * as React from 'react';\nimport { Pressable, type PressableProps } from 'react-native';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@tufaha/utils';\nimport { TextClassContext } from '../text/text';\n\nconst buttonVariants = cva(\n  'group shrink-0 flex-row items-center justify-center gap-2 rounded-md shadow-none',\n  {\n    variants: {\n      variant: {\n        default: 'bg-primary active:bg-primary/90 shadow-sm shadow-black/5',\n        destructive:\n          'bg-destructive active:bg-destructive/90 dark:bg-destructive/60 shadow-sm shadow-black/5',\n        outline:\n          'border-border bg-background active:bg-accent dark:bg-input/30 dark:border-input dark:active:bg-input/50 border shadow-sm shadow-black/5',\n        secondary: 'bg-secondary active:bg-secondary/80 shadow-sm shadow-black/5',\n        ghost: 'active:bg-accent dark:active:bg-accent/50',\n        link: '',\n      },\n      size: {\n        default: 'h-10 px-4 py-2',\n        sm: 'h-9 gap-1.5 rounded-md px-3',\n        lg: 'h-11 rounded-md px-6',\n        icon: 'h-10 w-10',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n      size: 'default',\n    },\n  }\n);\n\nconst buttonTextVariants = cva('text-foreground text-sm font-medium', {\n  variants: {\n    variant: {\n      default: 'text-primary-foreground',\n      destructive: 'text-white',\n      outline: 'group-active:text-accent-foreground',\n      secondary: 'text-secondary-foreground',\n      ghost: 'group-active:text-accent-foreground',\n      link: 'text-primary group-active:underline',\n    },\n    size: {\n      default: '',\n      sm: '',\n      lg: '',\n      icon: '',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n    size: 'default',\n  },\n});\n\ntype ButtonProps = PressableProps &\n  VariantProps<typeof buttonVariants> & {\n    className?: string;\n  };\n\nconst Button = React.forwardRef<React.ElementRef<typeof Pressable>, ButtonProps>(\n  ({ className, variant, size, disabled, ...props }, ref) => {\n    return (\n      <TextClassContext.Provider value={buttonTextVariants({ variant, size })}>\n        <Pressable\n          ref={ref}\n          className={cn(\n            disabled && 'opacity-50',\n            buttonVariants({ variant, size }),\n            className\n          )}\n          disabled={disabled}\n          role=\"button\"\n          {...props}\n        />\n      </TextClassContext.Provider>\n    );\n  }\n);\nButton.displayName = 'Button';\n\nexport { Button, buttonVariants, buttonTextVariants };\nexport type { ButtonProps };\n"
+    }
+  ]
+}

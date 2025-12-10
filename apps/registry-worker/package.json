@@ -1,0 +1,23 @@
+{
+  "name": "@tufaha/registry-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy:test": "wrangler deploy --env test",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
+    "build:registry": "pnpm run build:registry:web && pnpm run build:registry:native",
+    "build:registry:web": "node scripts/build-registry.js web",
+    "build:registry:native": "node scripts/build-registry.js native",
+    "prebuild": "pnpm run build:registry"
+  },
+  "dependencies": {
+    "hono": "^4.7.10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "wrangler": "^4.19.1",
+    "typescript": "^5.8.3"
+  }
+}

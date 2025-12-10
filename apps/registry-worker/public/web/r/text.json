@@ -1,0 +1,19 @@
+{
+  "name": "text",
+  "type": "registry:ui",
+  "title": "Text",
+  "description": "A web text component",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/text.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/text.tsx",
+      "content": "/**\n * Text Component (Web)\n *\n * A web-specific text component with typography variants.\n */\n\nimport * as React from 'react';\nimport { Slot } from '@radix-ui/react-slot';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@tufaha/utils';\n\nconst textVariants = cva('text-foreground', {\n  variants: {\n    variant: {\n      default: 'text-base',\n      h1: 'scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl',\n      h2: 'scroll-m-20 border-b border-border pb-2 text-3xl font-semibold tracking-tight first:mt-0',\n      h3: 'scroll-m-20 text-2xl font-semibold tracking-tight',\n      h4: 'scroll-m-20 text-xl font-semibold tracking-tight',\n      p: 'leading-7 [&:not(:first-child)]:mt-6',\n      blockquote: 'mt-6 border-l-2 border-border pl-6 italic',\n      code: 'relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold',\n      lead: 'text-xl text-muted-foreground',\n      large: 'text-lg font-semibold',\n      small: 'text-sm font-medium leading-none',\n      muted: 'text-sm text-muted-foreground',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n});\n\ntype TextVariant = VariantProps<typeof textVariants>['variant'];\n\nconst ELEMENT_MAP: Record<NonNullable<TextVariant>, React.ElementType> = {\n  default: 'span',\n  h1: 'h1',\n  h2: 'h2',\n  h3: 'h3',\n  h4: 'h4',\n  p: 'p',\n  blockquote: 'blockquote',\n  code: 'code',\n  lead: 'p',\n  large: 'span',\n  small: 'small',\n  muted: 'span',\n};\n\ntype TextProps = React.HTMLAttributes<HTMLElement> &\n  VariantProps<typeof textVariants> & {\n    asChild?: boolean;\n    as?: React.ElementType;\n  };\n\nconst Text = React.forwardRef<HTMLElement, TextProps>(\n  ({ className, variant = 'default', asChild = false, as, ...props }, ref) => {\n    const Comp: React.ElementType = asChild\n      ? Slot\n      : as || ELEMENT_MAP[variant || 'default'];\n\n    return (\n      <Comp\n        ref={ref}\n        className={cn(textVariants({ variant }), className)}\n        {...props}\n      />\n    );\n  }\n);\nText.displayName = 'Text';\n\nexport { Text, textVariants };\nexport type { TextProps, TextVariant };\n"
+    }
+  ]
+}
