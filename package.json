@@ -1,27 +1,58 @@
 {
-  "name": "component-registry-monorepo",
-  "version": "1.0.0",
+  "name": "@tufaha/ui",
   "private": true,
-  "packageManager": "pnpm@10.22.0",
   "scripts": {
-    "build": "turbo build registry:build",
     "dev": "turbo dev",
+    "dev:showcase": "turbo dev --filter=@tufaha/mobile-showcase --concurrency 32",
+    "dev:web-showcase": "turbo dev --filter=@tufaha/web-showcase",
+    "dev:storybook": "turbo dev --filter=@tufaha/storybook",
+    "dev:registry": "pnpm --filter @tufaha/registry-worker dev",
+    
     "lint": "turbo lint",
-    "typecheck": "turbo typecheck",
-    "format": "biome format --write .",
-    "check": "biome check --write .",
-    "registry:build": "turbo registry:build:web registry:build:native",
-    "registry:build:web": "shadcn build ./registry.json --output ./public/r",
-    "registry:build:native": "shadcn build ./rn-registry.json --output ./public/rn",
-    "deploy": "turbo deploy",
-    "prepare": "husky"
+    "test": "turbo test",
+    "build": "turbo build",
+
+    "registry": "turbo run registry",
+    "registry:web": "pnpm --filter @tufaha/web-showcase registry",
+    "registry:native": "pnpm --filter @tufaha/mobile-showcase registry",
+    "registry:build": "pnpm --filter @tufaha/registry-worker build:registry",
+    "registry:deploy:test": "pnpm --filter @tufaha/registry-worker deploy:test",
+    "registry:deploy:staging": "pnpm --filter @tufaha/registry-worker deploy:staging",
+    "registry:deploy:production": "pnpm --filter @tufaha/registry-worker deploy:production",
+    "test:install:web": "pnpm --filter @tufaha/web-showcase test:install",
+    "test:install:native": "pnpm --filter @tufaha/mobile-showcase test:install",
+
+    "format": "prettier --write .",
+    "build:showcase": "turbo build --filter=@tufaha/mobile-showcase",
+    "build:web-showcase": "turbo build --filter=@tufaha/web-showcase",
+    "build:storybook": "turbo build --filter=@tufaha/storybook",
+    "storybook:deploy:test": "pnpm --filter @tufaha/storybook deploy:test",
+    "storybook:deploy:staging": "pnpm --filter @tufaha/storybook deploy:staging",
+    "storybook:deploy:production": "pnpm --filter @tufaha/storybook deploy:production",
+
+    "clean": "turbo clean && rm -rf .turbo node_modules",
+    "generate-component": "pnpm --filter=@tufaha/scripts build && node packages/scripts/dist/generate-component.js"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.6",
-    "husky": "^9.1.7",
-    "shadcn": "latest",
-    "turbo": "latest",
-    "typescript": "^5.3.3",
-    "ultracite": "6.3.4"
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "turbo": "^2.5.5",
+    "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "@babel/*",
+        "expo-modules-*",
+        "typescript"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "resolutions": {
+    "lightningcss": "1.27.0"
   }
 }

@@ -1,39 +1,29 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.org/schema.json",
+  "ui": "tui",
   "tasks": {
-    "build": {
-      "dependsOn": ["^build"],
-      "outputs": [
-        "dist/**",
-        ".next/**",
-        "!.next/cache/**",
-        "storybook-static/**"
-      ]
-    },
-    "registry:build": {
-      "inputs": [
-        "registry.json",
-        "rn-registry.json",
-        "packages/web-components/registry/**/*",
-        "packages/native-components/registry/**/*"
-      ],
-      "outputs": ["public/r/**", "public/rn/**"]
-    },
     "lint": {
       "outputs": []
     },
-    "typecheck": {
-      "outputs": []
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**/*.{ts,tsx,js,jsx}", "**/*.test.{ts,tsx}"],
+      "outputs": [],
+      "cache": false
     },
-    "format": {
-      "outputs": []
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "build/**", "node_modules/.cache/metro/**", ".next/**"]
     },
     "dev": {
       "cache": false,
       "persistent": true
     },
-    "deploy": {
-      "dependsOn": ["build", "registry:build", "lint", "typecheck"]
+    "clean": {
+      "cache": false
+    },
+    "registry": {
+      "outputs": ["public/r/**"]
     }
   }
 }
