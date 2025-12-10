@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "Tufaha UI Native Registry",
+  "homepage": "https://ui.tufaha.org/native/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A React Native button component with multiple variants",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-native/src/components/button/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["class-variance-authority", "@rn-primitives/slot"],
+      "registryDependencies": ["text"]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A React Native input component",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-native/src/components/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A React Native card component with header, content, and footer sections",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-native/src/components/card/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": ["text"]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "A React Native text component with typography variants",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-native/src/components/text/text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@rn-primitives/slot"],
+      "registryDependencies": []
+    }
+  ]
+}
