@@ -1,0 +1,19 @@
+{
+  "name": "@tufaha/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "generate-component": "./dist/generate-component.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist node_modules"
+  },
+  "devDependencies": {
+    "@tsconfig/recommended": "^1.0.1",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.8.3"
+  }
+}
