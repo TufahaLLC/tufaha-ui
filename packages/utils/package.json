@@ -1,0 +1,33 @@
+{
+  "name": "@tufaha/utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cn": "./src/cn.ts",
+    "./types": "./src/types/index.ts",
+    "./types/button": "./src/types/button.ts",
+    "./types/input": "./src/types/input.ts",
+    "./hooks": "./src/hooks/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist node_modules"
+  },
+  "dependencies": {
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.2.1"
+  },
+  "devDependencies": {
+    "@tsconfig/recommended": "^1.0.1",
+    "@types/react": "~19.0.14",
+    "react": "19.0.0",
+    "react-native": "0.79.5",
+    "typescript": "^5.8.3"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}
