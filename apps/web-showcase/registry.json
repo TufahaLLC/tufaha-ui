@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "Tufaha UI Web Registry",
+  "homepage": "https://ui.tufaha.org/web/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A customizable button component with multiple variants",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-web/src/components/button/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": []
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A customizable input component",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-web/src/components/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A card component with header, content, and footer sections",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-web/src/components/card/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "A text component with typography variants",
+      "files": [
+        {
+          "path": "./node_modules/@tufaha/ui-web/src/components/text/text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@radix-ui/react-slot"],
+      "registryDependencies": []
+    }
+  ]
+}
